@@ -809,7 +809,7 @@ nav.tabs::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;p
 /* ============ POOL DATA — edit this block each week ============ */
 const POOL = {
   name: "Survivor 51 Fantasy Pool",
-  updatedThrough: "Episode 10",
+  updatedThrough: "Episode 11",
   picksOpen: true,         // set to false to lock the original 8 picks + MVP
   merged: true,            // merge bonus picks (and the one-time swap) are open
   winner: null             // castaway id of the Sole Survivor, at the finale (+30 to every entrant whose MVP it is)
@@ -944,6 +944,18 @@ const ALL_EPISODES = [
      maggie:[["Chosen for Reward",5],["Torch snuffed as a result of a blindside",10]],
      mike:[["Wins an Individual Immunity Challenge",15],["Wins an Individual Reward Challenge",10]],
      sharonda:[["Chosen for Reward",5]]
+   }},
+  // Episode 11: Sharonda won immunity and reward; Cristian blindsided 4-2 with Carter's idol in his pocket.
+  {ep:11, pts:{an:8, cristian:40, devin:18, eric:13, jelly:18, mike:3, sharonda:53},
+   out:["cristian"],
+   detail:{
+     an:[["Cried on camera",5]],
+     cristian:[["Got an idol",10],["Torch snuffed as a result of a blindside",10],["Voted out with an idol in pocket",10],["Cried on camera",5],["Hugs Jeff",5]],
+     devin:[["Caught seafood",10],["Chosen for Reward",5]],
+     eric:[["Played a Shot in the Dark",10]],
+     jelly:[["Chosen for Reward",5],["Finds or gets a game advantage",5],["Played an advantage at Tribal",5]],
+     mike:[],
+     sharonda:[["Chosen to go on a journey",10],["Cried on camera",5],["Finds or gets a game advantage",5],["Wins an Individual Immunity Challenge",15],["Wins an Individual Reward Challenge",10],["Played an advantage at Tribal",5]]
    }}
 ];
 /* Tribe swaps. CAST above holds each castaway's ORIGINAL tribe (what picks were made from);
@@ -2163,8 +2175,106 @@ const OL_ADD10 = {
     "Not bad, technically. Do not tell Nathan; he'll make it a speech."
   ]
 };
+const OL_ADD11 = {
+  wkTop: [
+    "Final-six fireworks: {wk} points in Episode {ep}, the pool's best, with {bc} ({bp}) doing the damage.",
+    "Top week in the pool: {wk} points. {bc}'s {bp} was the headline.",
+    "{wk} points led everyone in Episode {ep}. {bc} ({bp}) cashed in big.",
+    "Nobody beat this team in Episode {ep}: {wk} points, {bc} good for {bp}."
+  ],
+  wkGood: [
+    "{wk} points this week, {wkr} in the pool. {bc} ({bp}) carried it.",
+    "Solid Episode {ep}: {wk} points ({wkr}), led by {bc} with {bp}.",
+    "{wk} points and a {wkr}-place week, mostly {bc}'s {bp}.",
+    "Good haul at the final seven: {wk} points ({wkr}), {bc} on {bp}."
+  ],
+  wkMid: [
+    "{wk} points ({wkr}). {bc}'s {bp} was the best of a so-so week.",
+    "Middle of the pack in Episode {ep}: {wk} points, {wkr}, {bc} with {bp}.",
+    "{wk} points, {wkr} in the pool. {bc} found {bp}.",
+    "A quiet Episode {ep}: {wk} points ({wkr}), {bc} leading with {bp}."
+  ],
+  wkBad: [
+    "{wk} points in Episode {ep}, {wkr} of {N}. {bc}'s {bp} was all there was.",
+    "A lean week at the final seven: {wk} points ({wkr} of {N}), {bc} at {bp}.",
+    "{wk} points ({wkr} of {N}). Best of the bunch: {bc} with {bp}.",
+    "Episode {ep} left this team behind: {wk} points, {wkr} of {N}, {bc} on {bp}."
+  ],
+  wkLost: [
+    "And {lostNow} {lostAre} gone, idol and all.",
+    "{lostNow} joined the jury this week.",
+    "The final-seven vote took {lostNow}."
+  ],
+  carry: [
+    "{a} ({aw}) is about {share}% of what's left with six in the game. It's their show now.",
+    "Roughly {share}% of the remaining hope rides on {a} ({aw}).",
+    "{a} ({aw}) is the whole plan from here: about {share}% of the outlook.",
+    "With six left, {a} ({aw}) holds around {share}% of this team's future."
+  ],
+  balanced: [
+    "{a} ({aw}) and {b} ({bw}) give this team two live shots, and nobody tops {share}%.",
+    "Two castaways still swinging, {a} ({aw}) and {b} ({bw}); the top share is {share}%.",
+    "{a} ({aw}) and {b} ({bw}) split the load into the final six (top share {share}%).",
+    "No single point of failure: {a} ({aw}), {b} ({bw}), nobody above {share}%."
+  ],
+  lostSome: [
+    "{lost} is on the jury; {live} of {total} still in.",
+    "{lost} is gone, leaving {live} of {total} for the last two episodes.",
+    "Minus {lost}, {live} of {total} remain with six left in the game.",
+    "{lost} is out. {live} of {total} still chasing the finale."
+  ],
+  lostMany: [
+    "{lost} are all gone. {live} of {total} remain for the finish.",
+    "The jury has a lot of this team: {lost}. {live} of {total} left.",
+    "{live} of {total} still standing after losing {lost}.",
+    "{lost} have left; {live} of {total} carry it to the finale."
+  ],
+  vsUp: [
+    "Projected {vs} spots higher than the {stand}-place standing. The finale bonuses do the rest.",
+    "{stand} now, {vs} spots better on projection. Their castaways are still standing.",
+    "The projection likes them {vs} spots more than the {stand}-place standing does."
+  ],
+  vsDown: [
+    "{stand} on the board, {vs} spots lower on projection. The bank is doing the work.",
+    "Projected {vs} spots below the {stand}-place standing. Not enough left to hold it.",
+    "The {stand}-place standing is mostly banked points; the projection drops them {vs} spots."
+  ],
+  riskConc: [
+    "{share}% of the outlook is {a}. With six left, one vote decides almost everything.",
+    "If {a} goes, {share}% of the projection walks out with them.",
+    "{a} carries {share}% of the outlook into a six-person game."
+  ],
+  riskWeak: [
+    "{w} ({wt}-tier) is the most exposed with six left.",
+    "Watch {w} ({wt}-tier); the numbers are closing in.",
+    "{w} ({wt}-tier) looks like the next jury member on this roster."
+  ],
+  riskThin: [
+    "Only {live} left in a six-person game. Nothing to spare.",
+    "Down to {live}. One more boot and the ceiling caves in.",
+    "{live} castaways remain. Every vote now is a finale."
+  ],
+  start: ["Start it. Six left and this roster owns the best of them.", "Must-start. The finale is lining up for this team.", "Lock it in. Two episodes to go and they're in front."],
+  buy: ["Buy. The finale bonuses haven't been priced in.", "Buy. Their castaways are the ones still standing.", "Buy now; the final six suits them."],
+  sell: ["Sell. The banked points won't be enough at the finale.", "Sell high. The stretch run is running out.", "Sell. The jury is full of their picks."],
+  hold: ["Hold. One immunity win changes everything.", "Hold and watch the next vote.", "Hold. Still a swing or two left."],
+  waiver: ["Waiver wire. It'll take a finale miracle.", "Long shot. Hope for idols and chaos.", "Bench it and cheer for whoever's beating the leaders."],
+  nathan: [
+    "Fade. Cristian left with an idol in his pocket. Nathan's been walking around all season with a whole roster in his pocket, unplayed.",
+    "Avoid. Sharonda spelled 'discombobulated' to win immunity. Nathan can't spell 'strategy' and it shows.",
+    "Fade. {wk} points this week. Eric played his Shot in the Dark and got zero votes; it's still a better result than Nathan's draft.",
+    "Hard pass. {r} in the power rankings. Somewhere, Jeff is quietly reading this and saying 'wow.'",
+    "Fade. {bc} is scrapping for every point while Nathan is busy telling people about 'his read on the game.' The game has read him.",
+    "Sell. Two episodes left and Nathan's roster is a jury bench with extra steps."
+  ],
+  nathanWhy: ["Final-six edition of 'what went wrong with Nathan':", "Let's give Nathan's team the exit interview it deserves:", "For the jury, the case against Nathan, abridged for time:"],
+  nathanUp: ["Upside: if the producers cancel the finale, Nathan doesn't lose.", "The ceiling is Nathan finishing the season and calling it a 'rebuild year.'", "Best case: Nathan's picks have a great reunion show."],
+  nathanRisk: ["Main risk: there are two episodes left for Nathan to explain this.", "The risk is Nathan already drafting next season with the same instincts.", "Risk level: it's still Nathan's team, and the finale won't fix that."],
+  nathanWeek: ["Nathan scored {wk} this week, which he'll describe as 'peaking at the right time.' He's wrong.", "{wk} points for Nathan. Even the feast had more going on.", "Nathan managed {wk}. That's not a stat line, that's a cry for help."],
+  nathanShort: ["Fine, technically, and Nathan's already making a highlight reel.", "Not bad, which Nathan is calling 'elite.'", "Respectable. Nathan is pretending he planned it."]
+};
 const OL_BATCH = {};      // pool -> [{ep, lo, hi}]
-[[8, OL_ADD], [9, OL_ADD9], [10, OL_ADD10]].forEach(([ep, add])=>Object.entries(add).forEach(([k,lines])=>{
+[[8, OL_ADD], [9, OL_ADD9], [10, OL_ADD10], [11, OL_ADD11]].forEach(([ep, add])=>Object.entries(add).forEach(([k,lines])=>{
   const lo = (OL[k]||[]).length; OL[k] = (OL[k]||[]).concat(lines);
   (OL_BATCH[k] = OL_BATCH[k] || []).push({ep, lo, hi: lo + lines.length});
 }));
@@ -2202,6 +2312,15 @@ function makeDealer(seedKey){
 /* Storylines from each episode, worked into the outlook's "This week" line for teams that own the castaway.
    Listed most newsworthy first; each team gets one, and teams sharing castaways get different ones where possible. */
 const EP_NOTES = {
+  11: [
+    ["cristian", "Storyline: Cristian secretly inherited Carter's idol, felt safe enough not to play it, and went home 4-2. The second straight castaway to leave with an idol in his pocket. Hugged Jeff on the way out, at least.", true],
+    ["sharonda", "Storyline: Sharonda went to Exile, came back with an advantage, won immunity by spelling \"discombobulated,\" and helped run the Cristian blindside. Her best week of the season, by a mile."],
+    ["jelly", "Storyline: Jelly conned Devin out of his Extra Vote, played it at Tribal, and kept Cristian believing she was on his side. Peanut butter optional, Jelly essential."],
+    ["devin", "Storyline: Devin caught seafood, pitched the Cristian vote to anyone in a hammock, and gave up his Extra Vote to Jelly. It got used on his own plan, so it counts."],
+    ["eric", "Storyline: Sharonda spooked Eric into playing his Shot in the Dark, and he didn't get a single vote. Loyal to Cristian for weeks, then agreed it was time."],
+    ["an", "Storyline: Thien An took the other 2 votes in a 4-2 split and is still standing at the final six. Survivor-ing in its purest form."],
+    ["mike", "Storyline: Mike had a quiet week after two immunity wins, and Devin has already named him as the next target."]
+  ],
   10: [
     ["carter", "Storyline: Carter refused to change his game, kept his idol in his pocket, and went home 5-2-1 on the second vote of the night. Principled to the last, and holding the receipt.", true],
     ["maggie", "Storyline: Maggie went out 7-1-1 in the first vote of the double boot, after Sharonda flipped the numbers at Tribal. Jeff called her one of a kind on the way out.", true],

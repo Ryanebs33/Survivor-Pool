@@ -1006,7 +1006,7 @@ const ALL_EPISODES = [
    follow along on the live page. When the commissioner finishes the episode, its points become Episode 13
    on the official scoreboard, the Sole Survivor's MVP bonus is applied, and the pool champion is declared.
    (If official Episode 13 points are later typed into ALL_EPISODES above, they take over from the live ones.) */
-const LIVE_EP = 13, LIVE_START = "2026-12-17T00:00:00Z";        // 7:00 pm EST, Wednesday Dec 16
+const LIVE_EP = 13, LIVE_START = "2026-12-17T00:00:00Z", FINALE_AIR = "2026-12-17T01:00:00Z";   // pop-up at 7:00 pm EST Dec 16; the episode airs at 8:00 pm
 const FINALE_CATS = [["Finishes 3rd",10,"place3"],["Finishes 2nd",20,"place2"],["Wins Survivor (Sole Survivor)",30,"winner"],["Eliminated / voted out",0,"out"]];
 let LIVE = null; try{ LIVE = JSON.parse(localStorage.getItem("pool-live-51")||"null"); }catch(e){}
 const officialFinale = () => ALL_EPISODES.some(e=>e.ep===LIVE_EP && !e.live && Object.keys(e.pts).length);
@@ -3259,7 +3259,7 @@ function livePage(){
     : `<p class="small">No points yet. They'll appear here as the commissioner adds them.</p>`;
   return `<section class="page">
     <h2>Finale live scoring <span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span></h2>
-    <p class="lede">${fin ? "The finale is over and these points are now on the official scoreboard." : "Points appear here as they happen in the Season 51 finale. This page updates on its own."}</p>
+    <p class="lede">${fin ? "The finale is over and these points are now on the official scoreboard." : `Points appear here as they happen in the Season 51 finale${Date.now() < Date.parse(FINALE_AIR) ? ", which starts at 8:00 pm EST" : ""}. This page updates on its own.`}</p>
     ${banner}
     <h3>Pool standings</h3>${table}
     <p class="small">Finale points include +3 survival for every castaway still in the game, and the Sole Survivor's MVP bonus once the winner is named.</p>
@@ -3280,7 +3280,7 @@ function liveAdminHTML(){
   const reason = (label, p, k) => `<button type="button" class="lv-why" data-why="${esc(label)}" data-p="${p}" ${k?`data-k="${k}"`:""}><span>${esc(label)}</span><b class="mono">${p?`+${p}`:"0"}</b></button>`;
   const group = (title, items) => `<div class="lv-group"><h4>${title}</h4><div class="lv-whys">${items}</div></div>`;
   return `
-    <p class="lede">Tap one or more castaways, then tap what they did. It shows up on the <a href="#live">live scoring page</a> for everyone right away.${fin?"":` Live scoring opens to everyone at 7:00 pm EST on Dec 16.`}</p>
+    <p class="lede">Tap one or more castaways, then tap what they did. It shows up on the <a href="#live">live scoring page</a> for everyone right away.${fin?"":` Live scoring opens to everyone at 7:00 pm EST on Dec 16, an hour before the finale airs at 8:00 pm.`}</p>
     <div class="lv-status ${fin?"final":""}"><span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span>
       <span class="small">${evs.length} scoring ${evs.length===1?"entry":"entries"}${fin?" · posted to the official scoreboard":""}</span></div>
     <p class="small" role="status" id="lvMsg">${liveMsg?`<span class="${liveMsg.kind==="err"?"err":"ok"}">${esc(liveMsg.text)}</span>`:""}</p>
@@ -3361,13 +3361,13 @@ function maybePromptLive(){
   const intro=document.getElementById("intro");
   if((intro && !intro.classList.contains("gone")) || document.querySelector(".spoil-wrap")) return void setTimeout(maybePromptLive, 400);
   try{ sessionStorage.setItem("s51-liveprompt","1"); }catch(e){}
-  const fin = !!(LIVE && LIVE.finished);
+  const fin = !!(LIVE && LIVE.finished), early = Date.now() < Date.parse(FINALE_AIR);
   const wrap=document.createElement("div"); wrap.className="spoil-wrap lv-wrap";
   wrap.innerHTML=`<section class="gate" role="dialog" aria-modal="true" aria-labelledby="lvT">
     ${flame}
-    <div class="eyebrow">${fin?"Season 51 finale":"Live now"}</div>
-    <h2 id="lvT">${fin?"The finale results are in":"The Survivor 51 finale is on"}</h2>
-    <p>${fin?"See the final scoring and who won Survivor Fantasy Season 51.":"Follow every point as it happens tonight, and watch the pool standings move in real time."}</p>
+    <div class="eyebrow">${fin?"Season 51 finale":early?"Tonight at 8:00 pm":"Live now"}</div>
+    <h2 id="lvT">${fin?"The finale results are in":early?"The Survivor 51 finale is tonight":"The Survivor 51 finale is on"}</h2>
+    <p>${fin?"See the final scoring and who won Survivor Fantasy Season 51.":early?"It starts at 8:00 pm EST. Follow every point live as it happens, and watch the pool standings move in real time.":"Follow every point as it happens tonight, and watch the pool standings move in real time."}</p>
     <div class="row"><button class="btn" type="button" id="lvGo">${fin?"See the results":"Open live scoring"}</button><button class="btn ghost" type="button" id="lvLater">Not now</button></div></section>`;
   document.body.appendChild(wrap); document.body.classList.add("spoil-open");
   const close=()=>{ wrap.remove(); document.body.classList.remove("spoil-open"); };

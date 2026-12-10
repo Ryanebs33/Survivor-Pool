@@ -509,6 +509,39 @@ nav.tabs a.tab-alert::before{content:"";position:absolute;top:9px;right:4px;widt
 .ts-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px}
 .ts-btn{font:700 14px/1 var(--body);padding:10px 14px;border-radius:999px}
 .ts-title{font:900 24px/1 var(--display);color:var(--night-ink)}.ts-sub{font:800 16px/1 var(--display);letter-spacing:.14em}
+.lv-pill{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#C62828;color:#fff;font:700 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;animation:lvPulse 1.6s ease-in-out infinite}
+.lv-pill.final{background:var(--ink);color:var(--surface);animation:none}
+@keyframes lvPulse{50%{opacity:.55}} @media (prefers-reduced-motion:reduce){.lv-pill{animation:none}}
+.lv-tab::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C62828;margin-left:6px;vertical-align:middle}
+.lv-asterisk{font-size:13px;color:var(--muted);margin:18px 0 0;font-style:italic}
+.lv-champ{margin-top:14px}
+.lv-up{color:#2F7D5B;font:700 12px var(--mono)}.lv-down{color:#B4442A;font:700 12px var(--mono)}.lv-same{color:var(--muted);font:12px var(--mono)}
+.lv-table .r{text-align:right}
+.lv-cast{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
+.lv-cast li{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.lv-cast li .mono{margin-left:auto;font-weight:700}.lv-cast li.is-out{opacity:.55}
+.lv-tag{font:700 11px/1.2 var(--mono);padding:2px 7px;border-radius:4px;border:1px solid var(--line)}.lv-tag.win{background:var(--torch);color:var(--torch-ink);border-color:var(--torch)}
+.lv-feed{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.lv-feed li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.lv-feed.lv-admin li{grid-template-columns:62px minmax(0,1fr) auto 40px}
+.lv-time{color:var(--muted);font-size:12px}.lv-pts{font-weight:700}
+.lv-del{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.lv-status{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.lv-whos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.lv-who{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px/1.1 var(--body);cursor:pointer}
+.lv-who .badge{width:34px;height:34px;font-size:12px;flex:none}
+.lv-who.on{border-color:var(--torch);background:var(--torch);color:var(--torch-ink)}.lv-who.on .small{color:inherit}
+.lv-toggle{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.lv-group{margin:0 0 14px}.lv-group h4{margin:0 0 6px;font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.lv-whys{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.lv-why{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px/1.25 var(--body);cursor:pointer}
+.lv-why:active{background:var(--torch);color:var(--torch-ink)}
+.lv-custom{display:flex;flex-wrap:wrap;gap:8px}.lv-custom input{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.lv-custom input[type=text]{flex:1 1 200px}.lv-custom input[type=number]{width:90px}
+.lv-end{margin-top:16px}
+.lv-selbar{position:sticky;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px 10px 16px;border-radius:12px;background:var(--torch);color:var(--torch-ink);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.lv-selbar .btn{background:transparent;color:inherit;border-color:currentColor;min-height:38px;padding:6px 12px}
+@media (max-width:520px){.lv-whys{grid-template-columns:1fr}.lv-feed li{grid-template-columns:52px minmax(0,1fr) auto}.lv-feed.lv-admin li{grid-template-columns:52px minmax(0,1fr) auto 40px}}
 .season-card{margin:0 0 14px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.season-card h3{margin:0 0 4px}
 .season-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .season-row select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
@@ -968,6 +1001,31 @@ const ALL_EPISODES = [
      sharonda:[["Cried on camera",5],["Chosen for Reward",5]]
    }}
 ];
+/* ---------- Finale live scoring ----------
+   The commissioner taps in scoring events while the finale airs (Commissioner > Live scoring); everyone can
+   follow along on the live page. When the commissioner finishes the episode, its points become Episode 13
+   on the official scoreboard, the Sole Survivor's MVP bonus is applied, and the pool champion is declared.
+   (If official Episode 13 points are later typed into ALL_EPISODES above, they take over from the live ones.) */
+const LIVE_EP = 13, LIVE_START = "2026-12-17T00:00:00Z";        // 7:00 pm EST, Wednesday Dec 16
+const FINALE_CATS = [["Finishes 3rd",10,"place3"],["Finishes 2nd",20,"place2"],["Wins Survivor (Sole Survivor)",30,"winner"],["Eliminated / voted out",0,"out"]];
+let LIVE = null; try{ LIVE = JSON.parse(localStorage.getItem("pool-live-51")||"null"); }catch(e){}
+const officialFinale = () => ALL_EPISODES.some(e=>e.ep===LIVE_EP && !e.live && Object.keys(e.pts).length);
+function liveEpisode(live){
+  const evs = (live && live.events) || [];
+  const outBefore = new Set(ALL_EPISODES.filter(e=>e.ep<LIVE_EP).flatMap(e=>e.out));
+  const elim = new Set(evs.filter(e=>e.k==="out").map(e=>e.c));
+  const w = evs.filter(e=>e.k==="winner"); const winner = w.length ? w[w.length-1].c : null;
+  const pts = {}, detail = {};
+  CAST.forEach(c=>{ if(!outBefore.has(c.id) && !elim.has(c.id)) pts[c.id] = 3; });   // survival for everyone still in at the end
+  evs.forEach(e=>{ if(!e.p) return; pts[e.c] = (pts[e.c]||0) + e.p; (detail[e.c] = detail[e.c] || []).push([e.l, e.p]); });
+  return {ep:LIVE_EP, pts, out:[...elim], detail, winner, finalists: CAST.filter(c=>!outBefore.has(c.id)).map(c=>c.id)};
+}
+if(LIVE && LIVE.finished && !officialFinale()){
+  const le = liveEpisode(LIVE), i = ALL_EPISODES.findIndex(e=>e.ep===LIVE_EP);
+  if(i>=0) ALL_EPISODES.splice(i,1);
+  ALL_EPISODES.push({ep:LIVE_EP, pts:le.pts, out:le.out, detail:le.detail, live:true});
+  POOL.winner = le.winner; POOL.updatedThrough = `Episode ${LIVE_EP}`;
+}
 /* Tribe swaps. CAST above holds each castaway's ORIGINAL tribe (what picks were made from);
    each swap lists where people went from that episode on. */
 const SWAPS = [
@@ -2607,7 +2665,7 @@ const SHORT_CAT = {"Wins a group Reward Challenge":"Group reward","Wins a group 
   "Says a curse word that is bleeped":"Curse word","Survived the week":"Survived","Found a hidden immunity idol":"Found idol",
   "Treated for a medical emergency":"Medical emergency","Torch snuffed as a result of a blindside":"Blindsided","Other point categories":"Other",
   "Finds or gets a game advantage":"Got advantage","Finds or gets a game advantage (before giving it away)":"Got advantage","Chosen to go on a journey":"Journey",
-  "Found a hidden immunity idol":"Found idol","Searches through someone else's bag":"Bag search","Chooses to forfeit the game":"Quit","Gives an immunity idol away":"Gave idol away","Cried on camera":"Cried","Voted out unanimously":"Unanimous boot","Created a fake idol":"Fake idol","Voted out with an idol in pocket":"Idol in pocket","Wins an Individual Reward Challenge":"Individual reward","Played an advantage at Tribal":"Played advantage","Got an idol":"Got idol","Played a Shot in the Dark":"Shot in the Dark","Drew a safe scroll":"Safe scroll","Chosen for Reward":"Chosen for reward","Played an immunity idol on herself":"Idol (self)","Played an immunity idol for another player":"Idol (for another)","Wins an Individual Immunity Challenge":"Individual immunity","Created a fake idol":"Fake idol","Flipped the Million-Dollar Coin":"Coin flip"};
+  "Found a hidden immunity idol":"Found idol","Searches through someone else's bag":"Bag search","Chooses to forfeit the game":"Quit","Gives an immunity idol away":"Gave idol away","Cried on camera":"Cried","Voted out unanimously":"Unanimous boot","Created a fake idol":"Fake idol","Voted out with an idol in pocket":"Idol in pocket","Wins an Individual Reward Challenge":"Individual reward","Played an advantage at Tribal":"Played advantage","Got an idol":"Got idol","Played a Shot in the Dark":"Shot in the Dark","Drew a safe scroll":"Safe scroll","Chosen for Reward":"Chosen for reward","Played an immunity idol on herself":"Idol (self)","Played an immunity idol for another player":"Idol (for another)","Wins an Individual Immunity Challenge":"Individual immunity","Created a fake idol":"Fake idol","Flipped the Million-Dollar Coin":"Coin flip","Finishes 3rd":"3rd place","Finishes 2nd":"2nd place","Wins Survivor (Sole Survivor)":"Sole Survivor"};
 /* A castaway's points by category across scored episodes (optionally only after a given episode). */
 function castCats(id, afterEp, onlyEp){
   const r=RESULTS[id], cats=new Map(); let total=0;
@@ -2698,7 +2756,9 @@ function boardPage(){
     <nav class="board-tabs" aria-label="Scoreboard views">
       <a class="ep-tab" href="#scoreboard" ${boardTab==="standings"||!boardTab?'aria-current="page"':""}>Standings</a>
       <a class="ep-tab" href="#power" ${boardTab==="power"?'aria-current="page"':""}>Power rankings</a>
-      <a class="ep-tab" href="#odds" ${boardTab==="odds"?'aria-current="page"':""}>Win odds</a></nav>
+      <a class="ep-tab" href="#odds" ${boardTab==="odds"?'aria-current="page"':""}>Win odds</a>
+      ${liveShown()?`<a class="ep-tab lv-tab" href="#live">${LIVE && LIVE.finished?"Finale":"Live"}</a>`:""}</nav>
+    ${seasonChampHTML()}
     ${boardTab==="power" ? powerHTML()+"</section>" : boardTab==="odds" ? oddsPageHTML()+"</section>" : `
     ${LATEST_EP()?`<h3 class="wk-title">Episode ${LATEST_EP()} highlights</h3>${highlightsHTML(recapData(LATEST_EP()), true)}<h3 class="wk-title wk-standings">Standings</h3>`:""}
     <div class="split">
@@ -3152,6 +3212,182 @@ function winOddsHTML(){
 
 
 
+/* ---------- Finale live scoring: pages ---------- */
+const liveStarted = () => Date.now() >= Date.parse(LIVE_START);
+const liveShown = () => isS51() && !officialFinale() && (liveStarted() || !!(LIVE && LIVE.finished));
+const LIVE_NOTE = `<p class="lv-asterisk">* All scores must be verified with the official Global TV scores.</p>`;
+function liveStandings(){
+  const le = liveEpisode(LIVE);
+  const pre = SCORED_EPS().filter(n=>n<LIVE_EP);
+  const rows = ENTRANTS.map(e=>{
+    const base = pre.reduce((s,n)=>s+rosterAt(e,n).reduce((t,x)=>t+(RESULTS[x.id]?.byEp[n]||0),0),0);
+    const mvp = le.winner && le.winner===e.mvp ? 30 : 0;
+    const add = rosterAt(e, LIVE_EP).reduce((t,x)=>t+(le.pts[x.id]||0),0) + mvp;
+    return {e, base, add, mvp, total: base+add};
+  });
+  const rankBy = (k) => { const s=[...rows].sort((a,b)=>b[k]-a[k]); rows.forEach(r=>{ r[k+"Rank"] = 1 + s.filter(x=>x[k]>r[k]).length; }); };
+  rankBy("base"); rankBy("total");
+  rows.sort((a,b)=>b.total-a.total || a.e.name.localeCompare(b.e.name));
+  return {rows, le};
+}
+const fmtTime = iso => { try{ return new Date(iso).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }catch(e){ return ""; } };
+function placeOf(le, id){
+  const evs = (LIVE?.events)||[], k = [...evs].reverse().find(e=>e.c===id && ["place3","place2","winner","out"].includes(e.k))?.k;
+  return {place3:"3rd", place2:"2nd", winner:"Sole Survivor", out:"Out"}[k] || "";
+}
+function livePage(){
+  if(!isS51()) return `<section class="page"><h2>Finale live scoring</h2>${emptySeasonNote("Live scoring")}</section>`;
+  if(viewEp!=null) return `<section class="page"><h2>Finale live scoring</h2>
+    <div class="notice"><b>You're in spoiler-safe mode</b><span>Live scoring shows everything up to the finale. <button type="button" class="linkbtn" id="lvShowAll">Show everything</button></span></div></section>`;
+  const fin = !!(LIVE && LIVE.finished), evs = (LIVE?.events)||[];
+  const {rows, le} = liveStandings();
+  const champ = rows.filter(r=>r.totalRank===1);
+  const banner = fin && champ.length ? `<div class="hist-champ lv-champ">
+      <span aria-hidden="true">${flameSmall()}</span>
+      <div><div class="small">Survivor Fantasy Season 51 champion${champ.length>1?"s":""}</div>
+      <div class="hist-name">${champ.map(r=>esc(r.e.name)).join(" &amp; ")}</div>
+      <div class="mono">${champ[0].total} points${le.winner?` · Sole Survivor: ${esc(byId[le.winner].name)}`:""}*</div></div></div>` : "";
+  const mv = r => { const d = r.baseRank - r.totalRank; return d>0 ? `<span class="lv-up">▲${d}</span>` : d<0 ? `<span class="lv-down">▼${-d}</span>` : `<span class="lv-same">–</span>`; };
+  const table = `<div class="tablewrap"><table class="board lv-table"><thead><tr><th>#</th><th>Entrant</th><th class="r">Finale</th><th class="r">Total</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr class="${r.totalRank===1?"lead":""}"><td class="rank">${r.totalRank}</td><td><strong>${esc(r.e.name)}</strong> ${mv(r)}${r.mvp?` <span class="chip">MVP +30</span>`:""}</td>
+      <td class="mono r">+${r.add}</td><td class="total r">${r.total}</td></tr>`).join("")}</tbody></table></div>`;
+  const cast = le.finalists.map(id=>({id, p:le.pts[id]||0, tag:placeOf(le,id)})).sort((a,b)=>b.p-a.p);
+  const castHTML = `<ul class="lv-cast">${cast.map(x=>`<li class="${x.tag==="Out"?"is-out":""}"><span class="mp-cast"><span class="badge t-${byId[x.id].tribe}" aria-hidden="true">${initials(byId[x.id])}</span>${esc(short(byId[x.id]))}</span>
+      ${x.tag?`<span class="lv-tag ${x.tag==="Sole Survivor"?"win":""}">${x.tag}</span>`:""}<span class="mono">+${x.p}</span></li>`).join("")}</ul>`;
+  const feed = evs.length ? `<ol class="lv-feed" reversed>${[...evs].reverse().map(e=>`<li><span class="lv-time mono">${fmtTime(e.t)}</span>
+      <span><b>${esc(short(byId[e.c]||{name:e.c}))}</b> · ${esc(e.l)}</span><span class="mono lv-pts">${e.p?`${e.p>0?"+":""}${e.p}`:""}</span></li>`).join("")}</ol>`
+    : `<p class="small">No points yet. They'll appear here as the commissioner adds them.</p>`;
+  return `<section class="page">
+    <h2>Finale live scoring <span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span></h2>
+    <p class="lede">${fin ? "The finale is over and these points are now on the official scoreboard." : "Points appear here as they happen in the Season 51 finale. This page updates on its own."}</p>
+    ${banner}
+    <h3>Pool standings</h3>${table}
+    <p class="small">Finale points include +3 survival for every castaway still in the game, and the Sole Survivor's MVP bonus once the winner is named.</p>
+    <h3>Castaways tonight</h3>${castHTML}
+    <h3>Scoring as it happens</h3>${feed}
+    ${LIVE_NOTE}
+  </section>`;
+}
+
+/* ---------- Commissioner: Live scoring ---------- */
+const LIVE_COMMON = [["Visually cries with tears on camera",5],["Wins an individual Immunity Challenge",15],["Wins an individual Reward Challenge",10],["Wins a fire-making challenge",15],["Gets chosen to go on reward",5],["Says a curse word that is bleeped/censored",5],["Says “I miss…”",5],["Hugs Jeff",5],["Plays a hidden immunity idol on themselves at Tribal Council",5],["Torch gets snuffed as a result of a blindside",10]];
+let liveSel = new Set(), liveShowAll = false, liveMsg = null, liveBusy = false, liveClearArm = false;
+function liveAdminHTML(){
+  const fin = !!(LIVE && LIVE.finished), evs = (LIVE?.events)||[], le = liveEpisode(LIVE);
+  const pool = liveShowAll ? CAST.map(c=>c.id) : le.finalists;
+  const chip = id => { const c = byId[id], t = placeOf(le, id); return `<button type="button" class="lv-who ${liveSel.has(id)?"on":""}" data-who="${id}" aria-pressed="${liveSel.has(id)}">
+      <span class="badge t-${c.tribe}" aria-hidden="true">${initials(c)}</span><span>${esc(short(c))}</span><span class="mono small">${t?t+" · ":""}+${le.pts[id]||0}</span></button>`; };
+  const reason = (label, p, k) => `<button type="button" class="lv-why" data-why="${esc(label)}" data-p="${p}" ${k?`data-k="${k}"`:""}><span>${esc(label)}</span><b class="mono">${p?`+${p}`:"0"}</b></button>`;
+  const group = (title, items) => `<div class="lv-group"><h4>${title}</h4><div class="lv-whys">${items}</div></div>`;
+  return `
+    <p class="lede">Tap one or more castaways, then tap what they did. It shows up on the <a href="#live">live scoring page</a> for everyone right away.${fin?"":` Live scoring opens to everyone at 7:00 pm EST on Dec 16.`}</p>
+    <div class="lv-status ${fin?"final":""}"><span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span>
+      <span class="small">${evs.length} scoring ${evs.length===1?"entry":"entries"}${fin?" · posted to the official scoreboard":""}</span></div>
+    <p class="small" role="status" id="lvMsg">${liveMsg?`<span class="${liveMsg.kind==="err"?"err":"ok"}">${esc(liveMsg.text)}</span>`:""}</p>
+    <h3>1. Who</h3>
+    <div class="lv-whos">${pool.map(chip).join("")}</div>
+    <label class="small lv-toggle"><input type="checkbox" id="lvAll" ${liveShowAll?"checked":""}> Show castaways already out (jury)</label>
+    <h3>2. What they did</h3>
+    ${group("Finale placings", FINALE_CATS.map(([l,p,k])=>reason(l,p,k)).join(""))}
+    ${group("Most likely tonight", LIVE_COMMON.map(([l,p])=>reason(l,p)).join(""))}
+    ${group("15 points", CATS[15].map(l=>reason(l,15)).join(""))}
+    ${group("10 points", CATS[10].map(l=>reason(l,10)).join(""))}
+    ${group("5 points", CATS[5].map(l=>reason(l,5)).join(""))}
+    <div class="lv-group"><h4>Something else</h4>
+      <div class="lv-custom"><label class="sr-only" for="lvCl">Reason</label><input id="lvCl" type="text" maxlength="80" placeholder="Reason">
+        <label class="sr-only" for="lvCp">Points</label><input id="lvCp" type="number" inputmode="numeric" min="-50" max="50" step="1" placeholder="Pts">
+        <button type="button" class="btn ghost" id="lvCustom">Add</button></div></div>
+    <h3>Entered so far</h3>
+    ${evs.length ? `<ol class="lv-feed lv-admin" reversed>${[...evs].reverse().map(e=>`<li><span class="lv-time mono">${fmtTime(e.t)}</span>
+        <span><b>${esc(short(byId[e.c]||{name:e.c}))}</b> · ${esc(e.l)}</span><span class="mono lv-pts">${e.p?`+${e.p}`:""}</span>
+        <button type="button" class="lv-del" data-del="${esc(e.id)}" aria-label="Remove ${esc(short(byId[e.c]||{name:e.c}))}: ${esc(e.l)}">×</button></li>`).join("")}</ol>`
+      : `<p class="small">Nothing entered yet.</p>`}
+    <div class="season-row lv-end">
+      ${fin ? `<button type="button" class="btn ghost" id="lvReopen">Reopen live scoring</button>`
+            : `<button type="button" class="btn" id="lvFinish" ${evs.length?"":"disabled"}>Episode over: post scores &amp; declare the winner</button>`}
+      ${evs.length?`<button type="button" class="btn ghost" id="lvUndo">Undo last</button>`:""}
+      ${evs.length && !fin?`<button type="button" class="btn ghost" id="lvClear">${liveClearArm?"Tap again to clear everything":"Clear all"}</button>`:""}
+    </div>
+    <p class="small">Posting adds these points to the official scoreboard as Episode 13 (+3 survival for everyone still in), applies the MVP bonus for the Sole Survivor, and names the pool champion. You can reopen it to fix anything.</p>
+    ${LIVE_NOTE}
+    <div class="lv-selbar" ${liveSel.size?"":"hidden"} aria-live="polite"><span><b>${[...liveSel].map(id=>esc(short(byId[id]))).join(", ")}</b> selected. Tap a reason.</span>
+      <button type="button" class="btn ghost" id="lvSelClear">Clear</button></div>`;
+}
+async function liveCall(body, okText){
+  if(liveBusy) return; liveBusy = true;
+  try{
+    const r = await api("/api/admin", {code:adminCode, ...body});
+    const finBefore = !!(LIVE && LIVE.finished);
+    LIVE = r.live; try{ localStorage.setItem("pool-live-51", JSON.stringify(LIVE)); }catch(e){}
+    liveMsg = okText ? {kind:"ok", text:okText} : null;
+    if(finBefore !== !!LIVE.finished && !officialFinale()){ location.reload(); return; }
+  }catch(err){ liveMsg = {kind:"err", text: err.message || "That didn't save. Try again."}; }
+  liveBusy = false; keepScroll(route);
+}
+function wireLive(){
+  document.getElementById("lvShowAll")?.addEventListener("click", ()=>{ applyView(null); updateViewChrome(); route(); });
+  const root = document.querySelector(".lv-whos"); if(!root) return;
+  root.addEventListener("click", ev=>{ const b = ev.target.closest("[data-who]"); if(!b) return;
+    const id = b.dataset.who; liveSel.has(id) ? liveSel.delete(id) : liveSel.add(id); liveMsg = null; keepScroll(route); });
+  document.getElementById("lvSelClear")?.addEventListener("click", ()=>{ liveSel = new Set(); keepScroll(route); });
+  document.getElementById("lvAll").addEventListener("change", ev=>{ liveShowAll = ev.target.checked; keepScroll(route); });
+  const add = (label, p, k) => {
+    if(!liveSel.size){ liveMsg = {kind:"err", text:"Tap a castaway first."}; return keepScroll(route); }
+    const who = [...liveSel]; liveSel = new Set(); liveClearArm = false;
+    liveCall({action:"liveAdd", events: who.map(c=>({c, l:label, p, ...(k?{k}:{})}))},
+      `Added: ${who.map(id=>short(byId[id])).join(", ")} · ${label}${p?` · +${p}`:""}`);
+  };
+  document.querySelectorAll(".lv-why").forEach(b=>b.addEventListener("click", ()=>add(b.dataset.why, +b.dataset.p, b.dataset.k||null)));
+  document.getElementById("lvCustom").addEventListener("click", ()=>{
+    const l = document.getElementById("lvCl").value.trim(), p = parseInt(document.getElementById("lvCp").value, 10);
+    if(!l || !Number.isInteger(p)){ liveMsg = {kind:"err", text:"Type a reason and the points."}; return keepScroll(route); }
+    add(l, p, null);
+  });
+  document.querySelectorAll(".lv-del").forEach(b=>b.addEventListener("click", ()=>liveCall({action:"liveDel", id:b.dataset.del}, "Removed.")));
+  document.getElementById("lvUndo")?.addEventListener("click", ()=>{ const evs = LIVE?.events||[]; if(evs.length) liveCall({action:"liveDel", id:evs[evs.length-1].id}, "Removed the last entry."); });
+  document.getElementById("lvFinish")?.addEventListener("click", ()=>liveCall({action:"liveFinish", finished:true}, "Posted."));
+  document.getElementById("lvReopen")?.addEventListener("click", ()=>liveCall({action:"liveFinish", finished:false}, "Reopened."));
+  document.getElementById("lvClear")?.addEventListener("click", ()=>{
+    if(!liveClearArm){ liveClearArm = true; return keepScroll(route); }
+    liveClearArm = false; liveCall({action:"liveClear"}, "Cleared.");
+  });
+}
+
+/* Pop-up after the spoiler warning once the finale starts: points people to live scoring. */
+function maybePromptLive(){
+  if(!liveShown() || viewEp!=null || currentPage()==="live" || document.querySelector(".lv-wrap")) return;
+  let seen=false; try{ seen = sessionStorage.getItem("s51-liveprompt")==="1"; }catch(e){}
+  if(seen) return;
+  const intro=document.getElementById("intro");
+  if((intro && !intro.classList.contains("gone")) || document.querySelector(".spoil-wrap")) return void setTimeout(maybePromptLive, 400);
+  try{ sessionStorage.setItem("s51-liveprompt","1"); }catch(e){}
+  const fin = !!(LIVE && LIVE.finished);
+  const wrap=document.createElement("div"); wrap.className="spoil-wrap lv-wrap";
+  wrap.innerHTML=`<section class="gate" role="dialog" aria-modal="true" aria-labelledby="lvT">
+    ${flame}
+    <div class="eyebrow">${fin?"Season 51 finale":"Live now"}</div>
+    <h2 id="lvT">${fin?"The finale results are in":"The Survivor 51 finale is on"}</h2>
+    <p>${fin?"See the final scoring and who won Survivor Fantasy Season 51.":"Follow every point as it happens tonight, and watch the pool standings move in real time."}</p>
+    <div class="row"><button class="btn" type="button" id="lvGo">${fin?"See the results":"Open live scoring"}</button><button class="btn ghost" type="button" id="lvLater">Not now</button></div></section>`;
+  document.body.appendChild(wrap); document.body.classList.add("spoil-open");
+  const close=()=>{ wrap.remove(); document.body.classList.remove("spoil-open"); };
+  wrap.querySelector("#lvLater").addEventListener("click", close);
+  wrap.querySelector("#lvGo").addEventListener("click", ()=>{ close(); location.hash="live"; });
+  wrap.querySelector("#lvGo").focus({preventScroll:true});
+}
+
+/* Once the last episode is scored, the scoreboard names the pool champion. */
+function seasonChampHTML(){
+  if(!isS51() || viewEp!=null || FULL_LATEST < SEASON_EPISODES) return "";
+  const ranked = ENTRANTS.map(e=>({e, t:score(e)})).sort((a,b)=>b.t-a.t);
+  const top = ranked.filter(r=>r.t===ranked[0]?.t); if(!top.length) return "";
+  return `<div class="hist-champ lv-champ"><span aria-hidden="true">${flameSmall()}</span>
+    <div><div class="small">Survivor Fantasy Season 51 champion${top.length>1?"s":""}</div>
+    <div class="hist-name">${top.map(r=>esc(r.e.name)).join(" &amp; ")}</div>
+    <div class="mono">${top[0].t} points${POOL.winner?` · Sole Survivor: ${esc(byId[POOL.winner].name)}`:""}${ALL_EPISODES.some(e=>e.live)?"*":""}</div></div></div>
+    ${ALL_EPISODES.some(e=>e.live)?LIVE_NOTE:""}`;
+}
+
 /* ---------- Season chrome: header, nav and notes follow the season being shown ---------- */
 function seasonChrome(page){
   applyTheme();
@@ -3434,6 +3670,7 @@ function routeFor(x, W){
   return out;
 }
 function oddsPageHTML(){
+  if(FULL_LATEST >= SEASON_EPISODES) return `<p class="lede">The season is over, so there are no odds left to work out. The final standings are on the Standings tab.</p>`;
   if(!LATEST_EP()) return `<p class="lede">Win odds appear once the first episode is scored.</p>`;
   const W = winOdds(), nextEp = W.latest + 1;
   const rows = W.rows.map(x=>({x, g:goalFor(x, W)}))
@@ -3518,6 +3755,7 @@ function commishPage(){
       <a class="ep-tab" href="#commissioner" ${commishTab==="picks"?'aria-current="page"':""}>Picks &amp; deadline</a>
       <a class="ep-tab" href="#standings" ${commishTab==="standings"?'aria-current="page"':""}>Standings</a>
       <a class="ep-tab" href="#mergepicks" ${commishTab==="mergepicks"?'aria-current="page"':""}>Merge picks</a>
+      <a class="ep-tab" href="#livescore" ${commishTab==="live"?'aria-current="page"':""}>Live scoring</a>
 </nav>`;
   if(commishTab==="seasons") return `<section class="page">${head}${seasonsPanelHTML()}</section>`;
   if(!isS51()) return `<section class="page">${head}${emptySeasonNote({picks:"Pick deadline and entries", standings:"Weekly standings", mergepicks:"Merge picks"}[commishTab] || "This tool")}</section>`;
@@ -3526,6 +3764,7 @@ function commishPage(){
   if(commishTab==="recap") return `<section class="page">${head}</section>${recapPage()}`;
   if(commishTab==="standings") return `<section class="page">${head}</section>${standPage()}`;
   if(commishTab==="mergepicks") return `<section class="page">${head}${mergePicksHTML()}</section>`;
+  if(commishTab==="live") return `<section class="page">${head}${liveAdminHTML()}</section>`;
   if(commishTab==="winodds") return `<section class="page">${head}${winOddsHTML()}</section>`;
   if(dbState==="loading") return `<section class="page">${head}<p class="lede">Loading the pool…</p></section>`;
   if(dbState==="none") return `<section class="page">${head}<div class="notice"><b>Can't reach the pool right now</b><span>The pool database isn't responding. Try again in a minute.</span></div></section>`;
@@ -3709,6 +3948,16 @@ function applyEntries(snap){
 }
 let mergePrompt = false;     // commissioner switch: point visitors to the merge bonus pick
 function applyState(data){
+  if(data.live && Array.isArray(data.live.events)){
+    const finBefore = !!(LIVE && LIVE.finished), same = JSON.stringify(LIVE) === JSON.stringify(data.live);
+    const evBefore = JSON.stringify(LIVE?.events||[]);
+    LIVE = data.live; try{ localStorage.setItem("pool-live-51", JSON.stringify(LIVE)); }catch(e){}
+    // Finishing (or reopening, or fixing a finished) finale changes the official scoreboard: reload once to rebuild it.
+    if(!officialFinale() && (finBefore !== !!LIVE.finished || (LIVE.finished && evBefore !== JSON.stringify(LIVE.events)))){ location.reload(); return; }
+    const pg = currentPage(), typing = ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
+    if(!same && !typing && (pg==="live" || (pg==="commissioner" && commishTab==="live"))) keepScroll(route);
+    maybePromptLive();
+  }
   if(data.themes && JSON.stringify(data.themes)!==JSON.stringify(seasonThemes)){
     seasonThemes = data.themes; try{ localStorage.setItem("pool-themes", JSON.stringify(seasonThemes)); }catch(e){} applyTheme();
   }
@@ -3739,6 +3988,9 @@ async function refreshState(){
   await refreshState();
   if(["submit","commissioner"].includes(currentPage())) rerender();
   setInterval(()=>{ if(document.visibilityState==="visible" && !saving) refreshState(); }, 60000);
+  // The live scoring pages refresh every few seconds while the finale is on.
+  setInterval(()=>{ const pg=currentPage(); if(document.visibilityState==="visible" && !saving && !liveBusy && (pg==="live" || (pg==="commissioner" && commishTab==="live"))) refreshState(); }, 8000);
+  maybePromptLive();
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") refreshState(); });
 })();
 
@@ -4500,7 +4752,7 @@ function wireRecap(){
 }
 
 const ROUTES = {rules:rulesPage, scoreboard:boardPage, recap:recapPage, castaways:castPage, picks:picksPage, submit:submitPage, commissioner:commishPage,
-  season:seasonHomePage, history:historyPage};
+  season:seasonHomePage, history:historyPage, live:livePage};
 let focusCast = null;
 const currentPage = () => {
   const pg = pageFor();
@@ -4512,6 +4764,7 @@ const pageFor = () => { const r=(location.hash||"").slice(1);
   // Weekly recap, Win odds, Flying and Roster Snap were removed from the commissioner tools; old links land on its main page.
   if(r==="commissioner" || /^(recap(-ep\d+)?|roster|winodds|flying(-(map|career|story))?)$/.test(r)){ commishTab="picks"; return "commissioner"; }
   if(r==="mergepicks"){ commishTab="mergepicks"; return "commissioner"; }
+  if(r==="livescore"){ commishTab="live"; return "commissioner"; }
   const rm=/^(?:standings|roast)(?:-ep(\d+))?$/.exec(r); if(rm){ standEp=rm[1]?+rm[1]:null; commishTab="standings"; standMsg=""; return "commissioner"; }
   if(r==="power"){ boardTab="power"; return "scoreboard"; }
   if(r==="odds"){ boardTab="odds"; return "scoreboard"; }
@@ -4550,7 +4803,7 @@ function flipUp(anchor, pop, row){
   if(h + 16 > below && h + 16 <= above) pop.classList.add("up");   // only flip when it fits above; otherwise keep opening down
 }
 function wire(){
-  wireSeasons(); wireTheme();
+  wireSeasons(); wireTheme(); wireLive();
   const rv=document.getElementById("reveal");
   const rp=document.getElementById("revealPrev");
   if(rp) rp.addEventListener("click",()=>{ applyView(prevViewEp()); updateViewChrome(); revealed=true; revealedThrough=LATEST_EP(); view.innerHTML=ROUTES[currentPage()](); wire(); scrollTo(0,0); });
@@ -4626,6 +4879,7 @@ document.addEventListener("click", ev=>{
   const tag = ev.target.closest(".ol-tag[data-wo]"); if(!tag) return;
   const box = tag.nextElementSibling; if(!box || !box.classList.contains("ol-wo")) return;
   if(!box.hidden){ box.hidden = true; return; }
+  if(FULL_LATEST >= SEASON_EPISODES) return;
   const W = winOdds(), x = W.rows.find(r=>r.t.e.key===tag.dataset.wo); if(!x) return;
   box.innerHTML = `<div class="ol-wo-head"><span>Win odds</span><b class="mono">${pctTxt(x.win)}</b></div>
     <div class="ol-wo-meta mono">Top 3: ${pctTxt(x.top3)} · Avg. place ${x.avgRank.toFixed(1)} · Avg. finish ${Math.round(x.avgFin)} pts</div>
@@ -4696,7 +4950,7 @@ function entrySpoiler(){
     </div></section>`;
   document.body.appendChild(wrap); document.body.classList.add("spoil-open");
   const done=(n)=>{ try{ sessionStorage.setItem("s51-spoiler","1"); }catch(e){}
-    applyView(n); updateViewChrome(); wrap.remove(); document.body.classList.remove("spoil-open"); route(); markSubmitTab(); maybePromptMerge(); };
+    applyView(n); updateViewChrome(); wrap.remove(); document.body.classList.remove("spoil-open"); route(); markSubmitTab(); maybePromptMerge(); maybePromptLive(); };
   wrap.querySelector("#spLatest").addEventListener("click",()=>done(null));
   wrap.querySelector("#spPrev")?.addEventListener("click",()=>done(prev));
   // focus the first choice once the intro has gone

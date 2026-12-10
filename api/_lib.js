@@ -84,6 +84,22 @@ export async function readSettings(){
 }
 export async function writeSettings(obj){ const s = await getStore(); await s.set("settings", JSON.stringify(obj)); }
 
+/* Live scoring for the Season 51 finale: a list of scoring events the commissioner taps in while watching. */
+const LIVE_KEY = "live:51:13";
+export async function readLive(){
+  const s = await getStore();
+  const v = await s.get(LIVE_KEY);
+  const o = v ? parse(v) : null;
+  return o && Array.isArray(o.events) ? o : {events:[], finished:false};
+}
+export async function writeLive(obj){ const s = await getStore(); await s.set(LIVE_KEY, JSON.stringify(obj)); }
+export function cleanLiveEvent(x){
+  const c = String(x?.c||""), l = String(x?.l||"").trim().slice(0,140), p = Number(x?.p);
+  if(!/^[a-z]{2,14}$/.test(c)) return null;
+  if(!l || !Number.isInteger(p) || p < -50 || p > 50) return null;
+  return {id: Math.random().toString(36).slice(2,10) + Date.now().toString(36), c, l, p, t: new Date().toISOString(), ...(x.k ? {k: String(x.k).slice(0,12)} : {})};
+}
+
 export function picksLocked(settings){
   if(!PICKS_OPEN) return true;
   return !!(settings.deadline && Date.now() >= Date.parse(settings.deadline));

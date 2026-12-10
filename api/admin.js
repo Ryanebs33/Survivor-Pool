@@ -76,6 +76,25 @@ export default async function handler(req, res){
         await writeSettings({...cur, themes, updatedAt: new Date().toISOString()});
         return send(res, 200, {themes});
       }
+      case "liveAdd": case "liveDel": case "liveFinish": case "liveClear": {     // finale live scoring
+        const { readLive, writeLive, cleanLiveEvent } = await import("./_lib.js");
+        const live = await readLive();
+        if(b.action === "liveAdd"){
+          const evs = (Array.isArray(b.events) ? b.events : []).slice(0, 20).map(cleanLiveEvent).filter(Boolean);
+          if(!evs.length) return send(res, 400, {error:"Pick a castaway and a reason."});
+          if(live.events.length + evs.length > 400) return send(res, 400, {error:"That's too many scoring entries."});
+          live.events.push(...evs);
+        } else if(b.action === "liveDel"){
+          live.events = live.events.filter(e => e.id !== String(b.id||""));
+        } else if(b.action === "liveClear"){
+          live.events = []; live.finished = false; live.finishedAt = null;
+        } else {
+          live.finished = !!b.finished; live.finishedAt = live.finished ? new Date().toISOString() : null;
+        }
+        live.updatedAt = new Date().toISOString();
+        await writeLive(live);
+        return send(res, 200, {live});
+      }
       case "mergePrompt": {
         const on = !!b.on;
         await writeSettings({...(await readSettings()), mergePrompt: on, updatedAt: new Date().toISOString()});

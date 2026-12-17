@@ -539,6 +539,42 @@ nav.tabs a.tab-alert::before{content:"";position:absolute;top:9px;right:4px;widt
 .lv-custom{display:flex;flex-wrap:wrap;gap:8px}.lv-custom input{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .lv-custom input[type=text]{flex:1 1 200px}.lv-custom input[type=number]{width:90px}
 .lv-end{margin-top:16px}
+/* Live scoring tool: on iPad and desktop everything sits on one screen */
+.lv-intro{margin:0 0 10px}.lv-h{margin:4px 0 8px}.lv-msg{min-height:1.4em;margin:6px 0 0}
+.lv-selbar[hidden]{display:none}
+@media (min-width:760px){
+  body.lv-wide .hero, body.lv-wide #sampleNote, body.lv-wide .lv-intro{display:none}
+  body.lv-wide .wrap{max-width:1600px;padding-block:10px 16px}
+  body.lv-wide .page > h2{font-size:24px;margin:0 0 6px}
+  body.lv-wide .sub-tabs{margin-bottom:10px}
+  body.lv-wide .lv-selbar{display:none !important}
+  body.lv-wide .lv-asterisk{margin-top:8px}
+  .lv-layout{display:grid;grid-template-columns:200px minmax(0,1fr) 270px;gap:16px;align-items:start}
+  .lv-who-col,.lv-log-col{position:sticky;top:60px}
+  .lv-h{font-size:16px;margin:0 0 6px}
+  .lv-whos{flex-direction:column;flex-wrap:nowrap;gap:6px}
+  .lv-who{width:100%;min-height:50px;font-size:16px}.lv-who .mono{margin-left:auto}
+  .lv-toggle{margin:6px 0 8px}
+  .lv-custom-g .lv-custom{flex-wrap:wrap}.lv-custom-g input[type=text]{flex:1 1 100%}.lv-custom-g input[type=number]{flex:1}
+  .lv-log{max-height:calc(100vh - 290px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .lv-log .lv-feed li{grid-template-columns:50px minmax(0,1fr) auto 32px;padding:5px 8px;font-size:13px;gap:6px}
+  .lv-log .lv-del{width:30px;height:30px;font-size:17px}
+  .lv-end{margin-top:8px}.lv-end .btn{flex:1 1 auto;min-height:42px;padding:8px 12px}
+  .lv-log-col > .small{font-size:12px;margin:8px 0 0}
+  .lv-top-groups .lv-group:last-child{display:none}           /* "most likely" is just a shortcut; everything fits on screen here */
+  .lv-top-groups .lv-whys{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lv-group{margin:0 0 8px}.lv-group h4{margin:0 0 3px;font-size:11px}
+  .lv-whys{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px}
+  .lv-why{min-height:38px;padding:4px 10px;font-size:13px;line-height:1.15;border-radius:8px}
+  .lv-custom input{min-height:38px}
+}
+@media (min-width:760px) and (max-width:1099px){
+  .lv-layout{grid-template-columns:180px minmax(0,1fr);grid-template-areas:"who why" "log log"}
+  .lv-who-col{grid-area:who}.lv-why-col{grid-area:why}.lv-log-col{grid-area:log;position:static}
+  .lv-log{max-height:240px}
+  .lv-whys{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+
 .lv-selbar{position:sticky;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px 10px 16px;border-radius:12px;background:var(--torch);color:var(--torch-ink);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .lv-selbar .btn{background:transparent;color:inherit;border-color:currentColor;min-height:38px;padding:6px 12px}
 @media (max-width:520px){.lv-whys{grid-template-columns:1fr}.lv-feed li{grid-template-columns:52px minmax(0,1fr) auto}.lv-feed.lv-admin li{grid-template-columns:52px minmax(0,1fr) auto 40px}}
@@ -3270,6 +3306,12 @@ function livePage(){
 }
 
 /* ---------- Commissioner: Live scoring ---------- */
+const LIVE_SHORT = {
+  5:["Group immunity win","Group reward win","Chosen for reward","Finds/gets an advantage","Plays idol on self","Uses advantage at Tribal","Cries on camera","Bleeped curse word","Says “I miss…”","Kisses a player","Heated argument","Blurred nudity","Risks their vote","Finds a fake idol","Hugs Jeff","Buys with fire tokens"],
+  10:["Individual reward win","Finds a hidden idol","Out holding idol/advantage","Plays Shot in the Dark","Blindsided (torch snuffed)","Medical emergency","Quits the game","Catches seafood/wildlife","Tampers with/steals food","Plays a fake idol","Searches someone’s bag","Voted out unanimously","Idol played on them","Chosen to flip the coin","Journey / Exile"],
+  15:["Individual immunity win","SAFE scroll (Shot in Dark)","Wins fire-making","Gives idol / plays it for another","Creates a fake idol","Gets someone to play fake idol","Forced out (not voted)","Returns to the game","Survives the coin flip"]
+};
+const liveShortOf = l => { for(const n of [5,10,15]){ const i = CATS[n].indexOf(l); if(i>=0) return LIVE_SHORT[n][i]; } return l; };
 const LIVE_COMMON = [["Visually cries with tears on camera",5],["Wins an individual Immunity Challenge",15],["Wins an individual Reward Challenge",10],["Wins a fire-making challenge",15],["Gets chosen to go on reward",5],["Says a curse word that is bleeped/censored",5],["Says “I miss…”",5],["Hugs Jeff",5],["Plays a hidden immunity idol on themselves at Tribal Council",5],["Torch gets snuffed as a result of a blindside",10]];
 let liveSel = new Set(), liveShowAll = false, liveMsg = null, liveBusy = false, liveClearArm = false;
 function liveAdminHTML(){
@@ -3277,39 +3319,50 @@ function liveAdminHTML(){
   const pool = liveShowAll ? CAST.map(c=>c.id) : le.finalists;
   const chip = id => { const c = byId[id], t = placeOf(le, id); return `<button type="button" class="lv-who ${liveSel.has(id)?"on":""}" data-who="${id}" aria-pressed="${liveSel.has(id)}">
       <span class="badge t-${c.tribe}" aria-hidden="true">${initials(c)}</span><span>${esc(short(c))}</span><span class="mono small">${t?t+" · ":""}+${le.pts[id]||0}</span></button>`; };
-  const reason = (label, p, k) => `<button type="button" class="lv-why" data-why="${esc(label)}" data-p="${p}" ${k?`data-k="${k}"`:""}><span>${esc(label)}</span><b class="mono">${p?`+${p}`:"0"}</b></button>`;
+  const reason = (label, p, k) => `<button type="button" class="lv-why" data-why="${esc(label)}" data-p="${p}" ${k?`data-k="${k}"`:""} title="${esc(label)}"><span>${esc(liveShortOf(label))}</span><b class="mono">${p?`+${p}`:"0"}</b></button>`;
   const group = (title, items) => `<div class="lv-group"><h4>${title}</h4><div class="lv-whys">${items}</div></div>`;
-  return `
-    <p class="lede">Tap one or more castaways, then tap what they did. It shows up on the <a href="#live">live scoring page</a> for everyone right away.${fin?"":` Live scoring opens to everyone at 7:00 pm EST on Dec 16, an hour before the finale airs at 8:00 pm.`}</p>
-    <div class="lv-status ${fin?"final":""}"><span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span>
-      <span class="small">${evs.length} scoring ${evs.length===1?"entry":"entries"}${fin?" · posted to the official scoreboard":""}</span></div>
-    <p class="small" role="status" id="lvMsg">${liveMsg?`<span class="${liveMsg.kind==="err"?"err":"ok"}">${esc(liveMsg.text)}</span>`:""}</p>
-    <h3>1. Who</h3>
-    <div class="lv-whos">${pool.map(chip).join("")}</div>
-    <label class="small lv-toggle"><input type="checkbox" id="lvAll" ${liveShowAll?"checked":""}> Show castaways already out (jury)</label>
-    <h3>2. What they did</h3>
-    ${group("Finale placings", FINALE_CATS.map(([l,p,k])=>reason(l,p,k)).join(""))}
-    ${group("Most likely tonight", LIVE_COMMON.map(([l,p])=>reason(l,p)).join(""))}
-    ${group("15 points", CATS[15].map(l=>reason(l,15)).join(""))}
-    ${group("10 points", CATS[10].map(l=>reason(l,10)).join(""))}
-    ${group("5 points", CATS[5].map(l=>reason(l,5)).join(""))}
-    <div class="lv-group"><h4>Something else</h4>
-      <div class="lv-custom"><label class="sr-only" for="lvCl">Reason</label><input id="lvCl" type="text" maxlength="80" placeholder="Reason">
-        <label class="sr-only" for="lvCp">Points</label><input id="lvCp" type="number" inputmode="numeric" min="-50" max="50" step="1" placeholder="Pts">
-        <button type="button" class="btn ghost" id="lvCustom">Add</button></div></div>
-    <h3>Entered so far</h3>
-    ${evs.length ? `<ol class="lv-feed lv-admin" reversed>${[...evs].reverse().map(e=>`<li><span class="lv-time mono">${fmtTime(e.t)}</span>
-        <span><b>${esc(short(byId[e.c]||{name:e.c}))}</b> · ${esc(e.l)}</span><span class="mono lv-pts">${e.p?`+${e.p}`:""}</span>
+  const log = evs.length ? `<ol class="lv-feed lv-admin" reversed>${[...evs].reverse().map(e=>`<li><span class="lv-time mono">${fmtTime(e.t)}</span>
+        <span><b>${esc(short(byId[e.c]||{name:e.c}))}</b> · ${esc(liveShortOf(e.l))}</span><span class="mono lv-pts">${e.p?`+${e.p}`:""}</span>
         <button type="button" class="lv-del" data-del="${esc(e.id)}" aria-label="Remove ${esc(short(byId[e.c]||{name:e.c}))}: ${esc(e.l)}">×</button></li>`).join("")}</ol>`
-      : `<p class="small">Nothing entered yet.</p>`}
-    <div class="season-row lv-end">
-      ${fin ? `<button type="button" class="btn ghost" id="lvReopen">Reopen live scoring</button>`
-            : `<button type="button" class="btn" id="lvFinish" ${evs.length?"":"disabled"}>Episode over: post scores &amp; declare the winner</button>`}
-      ${evs.length?`<button type="button" class="btn ghost" id="lvUndo">Undo last</button>`:""}
-      ${evs.length && !fin?`<button type="button" class="btn ghost" id="lvClear">${liveClearArm?"Tap again to clear everything":"Clear all"}</button>`:""}
+      : `<p class="small">Nothing entered yet.</p>`;
+  return `
+    <p class="small lv-intro">Tap castaways, then tap what they did. It posts to the <a href="#live">live page</a> right away.${fin?"":" Opens to everyone at 7:00 pm EST; the finale airs at 8:00 pm."}</p>
+    <div class="lv-layout">
+      <div class="lv-who-col">
+        <div class="lv-status ${fin?"final":""}"><span class="lv-pill ${fin?"final":""}">${fin?"Final":"Live"}</span>
+          <span class="small">${evs.length} ${evs.length===1?"entry":"entries"}${fin?" · on the official scoreboard":""}</span></div>
+        <h3 class="lv-h">1. Who</h3>
+        <div class="lv-whos">${pool.map(chip).join("")}</div>
+        <label class="small lv-toggle"><input type="checkbox" id="lvAll" ${liveShowAll?"checked":""}> Show the jury too</label>
+        <div class="lv-group lv-custom-g"><h4>Something else</h4>
+          <div class="lv-custom"><label class="sr-only" for="lvCl">Reason</label><input id="lvCl" type="text" maxlength="80" placeholder="Reason">
+            <label class="sr-only" for="lvCp">Points</label><input id="lvCp" type="number" inputmode="numeric" min="-50" max="50" step="1" placeholder="Pts">
+            <button type="button" class="btn ghost" id="lvCustom">Add</button></div></div>
+        <p class="small lv-msg" role="status" id="lvMsg">${liveMsg?`<span class="${liveMsg.kind==="err"?"err":"ok"}">${esc(liveMsg.text)}</span>`:(liveSel.size?`<b>${[...liveSel].map(id=>esc(short(byId[id]))).join(", ")}</b> selected. Tap a reason.`:"")}</p>
+      </div>
+      <div class="lv-why-col">
+        <h3 class="lv-h">2. What they did</h3>
+        <div class="lv-top-groups">
+          ${group("Finale placings", FINALE_CATS.map(([l,p,k])=>reason(l,p,k)).join(""))}
+          ${group("Most likely tonight", LIVE_COMMON.map(([l,p])=>reason(l,p)).join(""))}
+        </div>
+        ${group("15 points", CATS[15].map(l=>reason(l,15)).join(""))}
+        ${group("10 points", CATS[10].map(l=>reason(l,10)).join(""))}
+        ${group("5 points", CATS[5].map(l=>reason(l,5)).join(""))}
+      </div>
+      <div class="lv-log-col">
+        <h3 class="lv-h">Entered so far</h3>
+        <div class="lv-log">${log}</div>
+        <div class="season-row lv-end">
+          ${fin ? `<button type="button" class="btn ghost" id="lvReopen">Reopen live scoring</button>`
+                : `<button type="button" class="btn" id="lvFinish" ${evs.length?"":"disabled"}>Episode over: post &amp; declare winner</button>`}
+          ${evs.length?`<button type="button" class="btn ghost" id="lvUndo">Undo last</button>`:""}
+          ${evs.length && !fin?`<button type="button" class="btn ghost" id="lvClear">${liveClearArm?"Tap again to clear all":"Clear all"}</button>`:""}
+        </div>
+        <p class="small">Posting makes these Episode 13 on the official scoreboard (+3 survival for everyone still in), applies the Sole Survivor's MVP bonus and names the champion. You can reopen it to fix anything.</p>
+        ${LIVE_NOTE}
+      </div>
     </div>
-    <p class="small">Posting adds these points to the official scoreboard as Episode 13 (+3 survival for everyone still in), applies the MVP bonus for the Sole Survivor, and names the pool champion. You can reopen it to fix anything.</p>
-    ${LIVE_NOTE}
     <div class="lv-selbar" ${liveSel.size?"":"hidden"} aria-live="polite"><span><b>${[...liveSel].map(id=>esc(short(byId[id]))).join(", ")}</b> selected. Tap a reason.</span>
       <button type="button" class="btn ghost" id="lvSelClear">Clear</button></div>`;
 }
@@ -3391,6 +3444,7 @@ function seasonChampHTML(){
 /* ---------- Season chrome: header, nav and notes follow the season being shown ---------- */
 function seasonChrome(page){
   applyTheme();
+  document.body.classList.toggle("lv-wide", page==="commissioner" && commishTab==="live" && commishUnlocked && isS51());
   const n = shownSeason(), S = SEASONS[n] || {};
   const eb = document.querySelector(".hero-eyebrow"), a = document.querySelector("#poolName .h1a");
   if(eb) eb.textContent = S.ready ? `Season ${n} · ${S.place} · ${S.night}` : `Season ${n}`;

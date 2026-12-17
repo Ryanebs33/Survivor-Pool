@@ -1393,12 +1393,13 @@ function powerData(){
   const sumMult = alive.reduce((s,c)=>s+multOf(c.id),0) || 1;
   const stay = c => Math.min(0.95, 0.5*multOf(c.id)/meanMult);
   const finaleShare = c => multOf(c.id)/sumMult;
-  const castValue = c => RESULTS[c.id].out!=null ? 0 : rate(c)*epsLeft*stay(c) + 60*finaleShare(c);
+  const over = epsLeft === 0;   // finale scored: nothing left to project, so projected = final score
+  const castValue = c => (over || RESULTS[c.id].out!=null) ? 0 : rate(c)*epsLeft*stay(c) + 60*finaleShare(c);
   const rows = ENTRANTS.map(e=>{
     const ids = [...e.picks, ...(e.merge?[e.merge]:[])];
     const live = ids.filter(id=>RESULTS[id]?.out==null);
     const parts = live.map(id=>({id, v:castValue(byId[id])})).sort((a,b)=>b.v-a.v);
-    const mvpAlive = e.mvp && RESULTS[e.mvp]?.out==null;
+    const mvpAlive = !over && e.mvp && RESULTS[e.mvp]?.out==null;
     const proj = parts.reduce((s,p)=>s+p.v,0) + (mvpAlive ? 30*finaleShare(byId[e.mvp]) : 0);
     const tierCounts = {}; live.forEach(id=>{const t=tierOf(id)||"–"; tierCounts[t]=(tierCounts[t]||0)+1;});
     const current = score(e);

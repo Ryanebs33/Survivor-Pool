@@ -1146,7 +1146,10 @@ function applyView(n){
   try{ realEntries.forEach(setRoster); }catch(e){}   // entries load later on first run
   try{ if(viewEp==null) sessionStorage.removeItem("s51-view"); else sessionStorage.setItem("s51-view", String(viewEp)); }catch(e){}
 }
-let savedView=null; try{ savedView=parseInt(sessionStorage.getItem("s51-view")); }catch(e){}
+/* Spoiler warnings are switched off now that the season is over: everyone sees everything.
+   Set SPOILER_WARNINGS back to true to bring back the entry warning and the "Not yet" view. */
+const SPOILER_WARNINGS = false;
+let savedView=null; try{ savedView = SPOILER_WARNINGS ? parseInt(sessionStorage.getItem("s51-view")) : null; if(!SPOILER_WARNINGS) sessionStorage.removeItem("s51-view"); }catch(e){}
 applyView(Number.isFinite(savedView) ? savedView : null);
 /* The tribe a castaway was on just before their latest move (shown as "from X"). */
 function prevTribe(c){
@@ -5072,7 +5075,7 @@ function maybePromptMerge(){
    what the whole site shows: everything, or everything as of the episode before the newest one. */
 function entrySpoiler(){
   let seen=false; try{ seen=sessionStorage.getItem("s51-spoiler")==="1"; }catch(e){}
-  if(seen || FULL_AIRED<1 || !isS51() || document.querySelector(".spoil-wrap:not(.mp-wrap)")) return;
+  if(!SPOILER_WARNINGS || seen || FULL_AIRED<1 || !isS51() || document.querySelector(".spoil-wrap:not(.mp-wrap)")) return;
   const scored = ALL_EPISODES.filter(e=>Object.keys(e.pts).length).map(e=>e.ep);
   const prev = FULL_AIRED>FULL_LATEST ? (FULL_LATEST||null) : (scored.length>1 ? scored[scored.length-2] : null);
   const wrap=document.createElement("div"); wrap.className="spoil-wrap";

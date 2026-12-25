@@ -3456,6 +3456,7 @@ function wireLive(){
 
 /* Pop-up after the spoiler warning once the finale starts: points people to live scoring. */
 function maybePromptLive(){
+  if(Date.now() > Date.parse("2026-12-18T05:00:00Z")) return;   // the finale pop-up ran for finale night and the day after
   if(!liveShown() || viewEp!=null || currentPage()==="live" || document.querySelector(".lv-wrap")) return;
   let seen=false; try{ seen = sessionStorage.getItem("s51-liveprompt")==="1"; }catch(e){}
   if(seen) return;

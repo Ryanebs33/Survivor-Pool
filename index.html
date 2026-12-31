@@ -3529,8 +3529,20 @@ function seasonChampHTML(){
 }
 
 /* ---------- Season chrome: header, nav and notes follow the season being shown ---------- */
+/* The welcome (title) screen follows whichever season is live, or being previewed. */
+function introChrome(){
+  const n = shownSeason(), S = SEASONS[n] || {}, intro = document.getElementById("intro"); if(!intro) return;
+  const set = (sel, txt) => { const el = intro.querySelector(sel); if(el && el.textContent !== txt) el.textContent = txt; };
+  set(".intro-kicker", S.place ? `Season ${n} · ${S.place}` : `Season ${n}`);
+  set(".it-a", `Survivor ${n}`);
+  const lines = n===51 ? ["21 strangers.","Two tribes.","One Sole Survivor."] : (S.lines || ["New castaways.","New tribes.","One Sole Survivor."]);
+  intro.querySelectorAll(".intro-lines li").forEach((li,i)=>{ if(lines[i] && li.textContent!==lines[i]) li.textContent = lines[i]; });
+  intro.querySelector(".intro-lines")?.setAttribute("aria-label", lines.join(" "));
+  intro.setAttribute("aria-label", `Welcome to the Survivor ${n} Fantasy Pool`);
+}
+introChrome();
 function seasonChrome(page){
-  applyTheme();
+  applyTheme(); introChrome();
   document.body.classList.toggle("lv-wide", page==="commissioner" && commishTab==="live" && commishUnlocked && isS51());
   const n = shownSeason(), S = SEASONS[n] || {};
   const eb = document.querySelector(".hero-eyebrow"), a = document.querySelector("#poolName .h1a");
@@ -4106,6 +4118,7 @@ function applyState(data){
   if(SEASONS[ls] && ls!==liveSeason){
     const before = shownSeason(); liveSeason = ls;
     try{ localStorage.setItem("pool-live-season", String(ls)); }catch(e){}
+    introChrome(); applyTheme();
     if(shownSeason()!==before){ if(isS51()) entrySpoiler(); else { document.querySelector(".spoil-wrap:not(.mp-wrap)")?.remove(); document.body.classList.remove("spoil-open"); } route(); }
   }
   applyEntries({docs:(data.entries||[]).map(e=>({id:e.id, exists:true, data:()=>e}))});

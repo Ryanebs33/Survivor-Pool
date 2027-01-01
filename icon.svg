@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="75%">
+      <stop offset="0" stop-color="#1D4A37"/>
+      <stop offset=".55" stop-color="#0C2219"/>
+      <stop offset="1" stop-color="#040B08"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF9A3D" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#F06A35" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#F06A35" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fOut" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C9330F"/>
+      <stop offset=".5" stop-color="#F06A35"/>
+      <stop offset="1" stop-color="#FF9A3D"/>
+    </linearGradient>
+    <linearGradient id="fMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FFC25A"/>
+    </linearGradient>
+    <linearGradient id="fIn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFE7A8"/>
+      <stop offset="1" stop-color="#FFF6D8"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E4A26"/>
+      <stop offset=".45" stop-color="#B88A52"/>
+      <stop offset="1" stop-color="#5A3B1E"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A6239"/>
+      <stop offset="1" stop-color="#4E331A"/>
+    </linearGradient>
+    <clipPath id="sq"><rect width="512" height="512"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <!-- palm silhouettes -->
+    <g fill="none" stroke="#030806" stroke-linecap="round" opacity=".9">
+      <path d="M-10 470c30-90 60-160 120-230" stroke-width="12"/>
+      <path d="M110 240c-50-20-110-10-150 20M110 240c-10-50-45-80-95-92M110 240c40-42 95-52 145-38M110 240c-25 28-38 66-38 108" stroke-width="15"/>
+      <path d="M522 480c-28-86-58-150-112-214" stroke-width="12"/>
+      <path d="M410 266c48-18 104-8 142 20M410 266c10-48 44-76 92-88M410 266c-38-40-90-50-138-36M410 266c22 26 34 62 34 102" stroke-width="15"/>
+    </g>
+    <!-- glow -->
+    <circle cx="256" cy="190" r="190" fill="url(#glow)"/>
+    <!-- embers -->
+    <g fill="#FFB14D">
+      <circle cx="176" cy="96" r="4" opacity=".8"/><circle cx="338" cy="78" r="3" opacity=".7"/>
+      <circle cx="312" cy="138" r="2.5" opacity=".9"/><circle cx="198" cy="150" r="2.5" opacity=".6"/>
+      <circle cx="360" cy="176" r="3.5" opacity=".5"/><circle cx="150" cy="60" r="2" opacity=".5"/>
+    </g>
+    <!-- flame -->
+    <path d="M256 52c26 46 74 76 74 146a74 74 0 0 1-148 0c0-42 20-64 34-94 6 26 16 40 30 48-8-34-2-68 10-100z" fill="url(#fOut)"/>
+    <path d="M258 110c16 30 46 52 46 96a48 48 0 0 1-96 0c0-28 14-42 24-62 4 16 10 24 18 28-4-22 0-42 8-62z" fill="url(#fMid)"/>
+    <path d="M256 168c10 18 26 30 26 54a26 26 0 0 1-52 0c0-20 14-34 26-54z" fill="url(#fIn)"/>
+    <!-- woven bowl -->
+    <path d="M190 262h132l-18 44h-96z" fill="url(#bowl)"/>
+    <path d="M196 276h120M203 292h106" stroke="#3B2612" stroke-width="5"/>
+    <path d="M214 262l8 44M240 262l4 44M272 262l-4 44M298 262l-8 44" stroke="#3B2612" stroke-width="4" opacity=".7"/>
+    <rect x="184" y="254" width="144" height="14" rx="6" fill="#A77A45"/>
+    <!-- bamboo shaft -->
+    <rect x="240" y="304" width="32" height="220" rx="8" fill="url(#shaft)"/>
+    <path d="M238 350h36M238 410h36M238 470h36" stroke="#3B2612" stroke-width="7" stroke-linecap="round"/>
+    <path d="M236 326h40M236 338h40" stroke="#C9921A" stroke-width="5"/>
+    <!-- tribe band -->
+    <g>
+      <rect y="470" width="512" height="42" fill="#0A1A14"/>
+      <path d="M0 470 L21 491 L42 470 L64 491 L85 470 L106 491 L128 470 L149 491 L170 470 L192 491 L213 470 L234 491 L256 470 L277 491 L298 470 L320 491 L341 470 L362 491 L384 470 L405 491 L426 470 L448 491 L469 470 L490 491 L512 470 V491 H0Z" fill="#E6A93A"/>
+      <path d="M0 512 L21 491 L42 512 L64 491 L85 512 L106 491 L128 512 L149 491 L170 512 L192 491 L213 512 L234 491 L256 512 L277 491 L298 512 L320 491 L341 512 L362 491 L384 512 L405 491 L426 512 L448 491 L469 512 L490 491 L512 512 V491 H0Z" fill="#8A5BC9"/>
+      <rect x="240" y="470" width="32" height="42" fill="url(#shaft)"/>
+    </g>
+  </g>
+</svg>
